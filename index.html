@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Paper Boat Cafe — Folly Bridge, Oxford</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Unified palette from reference */
+    --sun: #F2EA72;            /* pale lemon — soft hero */
+    --sun-deep: #F2C849;       /* mustard — accent / small hits */
+    --olive: #6C733C;          /* olive — deep section */
+    --olive-deep: #4d5329;
+    --blue: #426A8C;           /* denim blue — deep */
+    --sky: #89BAD9;            /* soft sky blue */
+    --ink: #1f2638;            /* near-black with warm undertone */
+    --cream: #faf4e6;          /* warm paper */
+    --oat: #ede3cc;
+    --rule: rgba(31, 38, 56, 0.12);
+
+    /* Aliases kept for existing CSS that used them */
+    --ochre: var(--sun-deep);
+    --sage: var(--olive);
+    --sage-deep: var(--olive-deep);
+    --terracotta: var(--blue);
+    --sun-pale: var(--sun);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Space Grotesk', -apple-system, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.55;
+    font-weight: 400;
+    letter-spacing: -0.005em;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  img, svg { max-width: 100%; }
+
+  .display {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 0.98;
+  }
+  .display em { font-style: italic; font-feature-settings: "ss01"; }
+
+  .mono-caps {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .editorial {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+  .editorial em { font-style: italic; font-feature-settings: "ss01"; }
+
+  /* ========================================================
+     TOP TICKER
+     ======================================================== */
+  .ticker {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 0.55rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    position: relative;
+    z-index: 101;
+  }
+
+  .ticker-left { display: flex; gap: 1.5rem; }
+  .ticker-dot {
+    display: inline-block;
+    width: 8px; height: 8px;
+    background: var(--sun);
+    border-radius: 50%;
+    margin-right: 0.5rem;
+    vertical-align: middle;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+  }
+
+  /* ========================================================
+     NAV
+     ======================================================== */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--cream);
+    border-bottom: 1.5px solid var(--ink);
+  }
+
+  .pb-logo { display: inline-flex; align-items: center; gap: 0.7rem; }
+  .pb-mark svg { display: block; width: 100%; height: 100%; }
+
+  .pb-wordmark {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    line-height: 0.95;
+    font-size: 0.9rem;
+  }
+  .pb-wordmark small {
+    display: block;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 400;
+    text-transform: none;
+    font-size: 1.1em;
+    letter-spacing: 0;
+    color: var(--sage-deep);
+    margin-top: 0.1em;
+  }
+
+  nav .pb-mark { width: 42px; height: 42px; flex-shrink: 0; }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .nav-links a {
+    color: var(--ink);
+    text-decoration: none;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a:hover { color: var(--blue); }
+
+  .nav-cta {
+    padding: 0.7rem 1.3rem;
+    background: var(--ink);
+    color: var(--sun);
+    border-radius: 0;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+    white-space: nowrap;
+    border: 1.5px solid var(--ink);
+  }
+  .nav-cta:hover { background: var(--sun); color: var(--ink); }
+
+  /* ========================================================
+     HERO
+     ======================================================== */
+  .hero {
+    background: var(--sun);
+    border-bottom: 1.5px solid var(--ink);
+    padding: 4rem 1.5rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-mark {
+    position: absolute;
+    right: -8%;
+    top: -10%;
+    width: 52%;
+    opacity: 0.1;
+    pointer-events: none;
+    transform: rotate(8deg);
+  }
+
+  .hero-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--ink);
+    margin-bottom: 2.5rem;
+  }
+  .hero-eyebrow::after {
+    content: '';
+    flex: 1;
+    max-width: 180px;
+    height: 1.5px;
+    background: var(--ink);
+  }
+
+  .hero-layout {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 3rem;
+    align-items: end;
+  }
+
+  .hero-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500;
+    font-size: clamp(3rem, 10vw, 7.5rem);
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+  .hero-title em {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.25em;
+    letter-spacing: -0.025em;
+  }
+  .hero-title .mark-inline {
+    display: inline-block;
+    width: 0.95em;
+    height: 0.95em;
+    vertical-align: -0.12em;
+    margin: 0 0.08em;
+  }
+
+  .hero-sub {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+    color: var(--ink);
+    opacity: 0.75;
+    max-width: 36ch;
+  }
+
+  .hero-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1.25rem;
+    text-align: right;
+  }
+
+  .hero-chip {
+    background: var(--ink);
+    color: var(--sun);
+    padding: 0.9rem 1.25rem;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.76rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    white-space: nowrap;
+  }
+  .hero-chip b { color: var(--cream); font-weight: 700; }
+
+  /* ========================================================
+     INFO STRIP
+     ======================================================== */
+  .info-strip {
+    background: var(--ink);
+    color: var(--cream);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .info-cell {
+    padding: 2rem 1.75rem;
+    border-right: 1px solid rgba(250, 244, 230, 0.15);
+    position: relative;
+  }
+  .info-cell:last-child { border-right: none; }
+
+  .info-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--sun);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+
+  .info-label {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--sage);
+    margin-bottom: 0.5rem;
+  }
+
+  .info-value {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 400;
+    font-size: clamp(1.3rem, 2.5vw, 1.6rem);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .info-value em {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--sun);
+    font-size: 1.1em;
+  }
+
+  /* ========================================================
+     THAMES SCENE
+     ======================================================== */
+  .thames-block {
+    background: var(--cream);
+    padding: 6rem 1.5rem 4rem;
+    text-align: center;
+  }
+
+  .thames-block .section-eyebrow {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--sage-deep);
+    margin-bottom: 2.5rem;
+  }
+
+  .thames-scene {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .thames-scene svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .thames-caption {
+    max-width: 720px;
+    margin: 2rem auto 0;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 400;
+    font-size: clamp(1.5rem, 3.5vw, 2.3rem);
+    line-height: 1.3;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+  .thames-caption em {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--blue);
+    font-size: 1.12em;
+  }
+
+  /* ========================================================
+     MENU
+     ======================================================== */
+  .menu-block {
+    background: var(--sage);
+    color: var(--ink);
+    padding: 5rem 1.5rem;
+    border-top: 1.5px solid var(--ink);
+    border-bottom: 1.5px solid var(--ink);
+  }
+
+  .menu-head {
+    max-width: 1200px;
+    margin: 0 auto 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 2rem;
+  }
+
+  .menu-head-left { flex: 1; }
+
+  .menu-head-eyebrow {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--ink);
+    margin-bottom: 1rem;
+    display: inline-block;
+    padding: 0.3rem 0.7rem;
+    background: var(--sun);
+  }
+
+  .menu-head h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+  }
+  .menu-head h2 em {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--cream);
+    font-size: 1.15em;
+    letter-spacing: -0.02em;
+  }
+
+  .menu-date {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink);
+    text-align: right;
+    padding-bottom: 0.5rem;
+    white-space: nowrap;
+  }
+
+  .menu-list {
+    max-width: 1200px;
+    margin: 0 auto;
+    list-style: none;
+  }
+
+  .menu-item {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 2rem;
+    align-items: baseline;
+    padding: 1.75rem 0;
+    border-top: 1.5px solid var(--ink);
+  }
+  .menu-item:last-child { border-bottom: 1.5px solid var(--ink); }
+
+  .menu-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--ink);
+    min-width: 2.5rem;
+  }
+
+  .menu-item-body .menu-item-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.3rem, 2.8vw, 1.65rem);
+    font-weight: 400;
+    margin-bottom: 0.3rem;
+    letter-spacing: -0.02em;
+  }
+
+  .menu-item-desc {
+    font-size: 0.92rem;
+    color: var(--ink);
+    opacity: 0.75;
+    max-width: 50ch;
+  }
+
+  .menu-item-price {
+    font-family: 'Fraunces', serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ========================================================
+     VISIT
+     ======================================================== */
+  .visit-wrap {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    background: var(--cream);
+  }
+
+  .visit-left {
+    padding: 5rem 3rem 5rem 1.5rem;
+    max-width: 660px;
+    margin-left: auto;
+    width: 100%;
+  }
+
+  .visit-eyebrow {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--sage-deep);
+    margin-bottom: 1.25rem;
+  }
+
+  .visit-left h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500;
+    font-size: clamp(1.8rem, 4.5vw, 3rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.75rem;
+  }
+  .visit-left h2 em {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--blue);
+    font-size: 1.15em;
+    letter-spacing: -0.02em;
+  }
+
+  .visit-left p {
+    font-size: 1rem;
+    line-height: 1.75;
+    max-width: 48ch;
+    color: var(--ink);
+    opacity: 0.85;
+    margin-bottom: 1.25rem;
+  }
+
+  .visit-right {
+    background: var(--blue);
+    color: var(--cream);
+    padding: 5rem 1.5rem 5rem 3rem;
+    border-left: 1.5px solid var(--ink);
+  }
+
+  .visit-right .visit-eyebrow {
+    color: var(--sky);
+  }
+
+  .visit-right h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500;
+    font-size: clamp(1.4rem, 3vw, 1.9rem);
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.025em;
+    line-height: 1;
+  }
+  .visit-right h3 em {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.1em;
+  }
+
+  .hours-table {
+    width: 100%;
+    max-width: 520px;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+  .hours-table tr {
+    border-bottom: 1px solid rgba(250, 244, 230, 0.25);
+  }
+  .hours-table td {
+    padding: 0.85rem 0;
+    font-size: 0.95rem;
+  }
+  .hours-table td:first-child {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+  .hours-table td:last-child {
+    text-align: right;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+  .hours-table tr.today-row td:last-child {
+    color: var(--sun);
+    font-weight: 700;
+  }
+  .hours-table tr.closed-row td:last-child { opacity: 0.55; }
+
+  /* ========================================================
+     FOOTER
+     ======================================================== */
+  footer {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 4rem 1.5rem 2rem;
+  }
+
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 2.5rem;
+  }
+
+  footer .pb-mark { width: 54px; height: 54px; }
+  footer .pb-wordmark { color: var(--cream); font-size: 1.1rem; }
+  footer .pb-wordmark small { color: var(--sage); }
+
+  footer h4 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 1.25rem;
+    color: var(--sun);
+  }
+
+  footer a {
+    color: var(--cream);
+    text-decoration: none;
+    font-family: 'Fraunces', serif;
+    font-size: 1rem;
+    display: block;
+    padding: 0.3rem 0;
+    opacity: 0.8;
+    transition: opacity 0.2s, color 0.2s;
+  }
+  footer a:hover { opacity: 1; color: var(--sun); }
+
+  .footer-brand { max-width: 34ch; }
+  .footer-brand p {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    opacity: 0.75;
+    margin-top: 1rem;
+  }
+
+  .footer-base {
+    max-width: 1200px;
+    margin: 3rem auto 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(250, 244, 230, 0.15);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--sage);
+  }
+
+  /* ========================================================
+     RESPONSIVE
+     ======================================================== */
+  @media (max-width: 900px) {
+    .ticker-left { gap: 0.9rem; }
+    nav { padding: 0.9rem 1.25rem; }
+    .nav-links { display: none; }
+
+    .hero { padding: 3rem 1.25rem 3.5rem; }
+    .hero-layout {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+    .hero-right {
+      align-items: flex-start;
+      text-align: left;
+    }
+    .hero-bg-mark {
+      width: 80%;
+      right: -20%;
+      top: -5%;
+      opacity: 0.12;
+    }
+
+    .info-strip { grid-template-columns: 1fr; }
+    .info-cell {
+      border-right: none;
+      border-bottom: 1px solid rgba(250, 244, 230, 0.15);
+      padding: 1.5rem 1.25rem;
+    }
+    .info-cell:last-child { border-bottom: none; }
+
+    .thames-block { padding: 4rem 1.25rem 3rem; }
+    .thames-caption { margin-top: 1.5rem; }
+
+    .menu-block { padding: 4rem 1.25rem; }
+    .menu-head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .menu-date { text-align: left; }
+    .menu-item {
+      grid-template-columns: auto 1fr auto;
+      gap: 1.25rem;
+      padding: 1.5rem 0;
+    }
+
+    .visit-wrap { grid-template-columns: 1fr; }
+    .visit-left { padding: 4rem 1.25rem; max-width: none; }
+    .visit-right { padding: 4rem 1.25rem; border-left: none; border-top: 1.5px solid var(--ink); }
+
+    .footer-inner {
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    .footer-brand { grid-column: 1 / -1; max-width: none; }
+  }
+
+  @media (max-width: 600px) {
+    .ticker {
+      padding: 0.5rem 1rem;
+      font-size: 0.65rem;
+    }
+    .ticker-left { gap: 0.75rem; }
+    .ticker-right { display: none; }
+
+    nav { padding: 0.75rem 1rem; }
+    nav .pb-mark { width: 36px; height: 36px; }
+    nav .pb-wordmark { font-size: 0.85rem; }
+    .nav-cta {
+      padding: 0.55rem 1rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+    }
+
+    .hero { padding: 2.5rem 1rem 3rem; }
+    .hero-eyebrow { margin-bottom: 1.75rem; font-size: 0.68rem; }
+    .hero-eyebrow::after { display: none; }
+    .hero-chip {
+      padding: 0.75rem 1rem;
+      font-size: 0.7rem;
+    }
+    .hero-bg-mark {
+      width: 95%;
+      right: -28%;
+      opacity: 0.1;
+    }
+
+    .info-cell { padding: 1.25rem 1rem; }
+    .info-value { font-size: 1.2rem; }
+
+    .thames-block { padding: 3.5rem 1rem 2.5rem; }
+    .thames-caption { font-size: 1.3rem; }
+
+    .menu-block { padding: 3rem 1rem; }
+    .menu-item {
+      grid-template-columns: 1fr auto;
+      gap: 1rem;
+      padding: 1.25rem 0;
+    }
+    .menu-num { display: none; }
+    .menu-item-desc { font-size: 0.86rem; }
+    .menu-item-title { font-size: 1.15rem; }
+    .menu-item-price { font-size: 1.15rem; }
+
+    .visit-left, .visit-right { padding: 3rem 1rem; }
+
+    footer { padding: 3rem 1rem 1.5rem; }
+    .footer-inner { gap: 1.75rem; }
+    .footer-base {
+      flex-direction: column;
+      align-items: flex-start;
+      font-size: 0.65rem;
+    }
+  }
+
+  @media (max-width: 360px) {
+    .hero-title { font-size: 2.6rem; }
+  }
+
+  /* Entrance animation */
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-eyebrow { animation: rise 0.7s ease-out 0.1s both; }
+  .hero-title { animation: rise 0.8s ease-out 0.2s both; }
+  .hero-sub { animation: rise 0.8s ease-out 0.35s both; }
+  .hero-right { animation: rise 0.8s ease-out 0.5s both; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- PAPER BOAT MARK — logo colours from palette -->
+<svg width="0" height="0" style="position: absolute;" aria-hidden="true">
+  <defs>
+    <symbol id="paperboat-mark" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="55" fill="none"
+              stroke="#F2EA72" stroke-width="2.5"/>
+      <path d="M 22 72 L 98 72 L 86 92 L 34 92 Z"
+            fill="#F2EA72" stroke="#1f2638" stroke-width="1.8"
+            stroke-linejoin="round"/>
+      <line x1="60" y1="72" x2="60" y2="92"
+            stroke="#1f2638" stroke-width="1.2" opacity="0.55"/>
+      <path d="M 22 72 L 60 28 L 60 72 Z"
+            fill="#ffffff" stroke="#1f2638" stroke-width="1.8"
+            stroke-linejoin="round"/>
+      <path d="M 40 52 L 60 28 L 60 52 Z"
+            fill="#89BAD9" stroke="#1f2638" stroke-width="1.5"
+            stroke-linejoin="round"/>
+      <path d="M 60 28 L 98 72 L 60 72 Z"
+            fill="#ffffff" stroke="#1f2638" stroke-width="1.8"
+            stroke-linejoin="round"/>
+      <path d="M 60 28 L 78 50 L 60 50 Z"
+            fill="#89BAD9" stroke="#1f2638" stroke-width="1.5"
+            stroke-linejoin="round"/>
+      <path d="M 78 50 L 98 72 L 74 72 Z"
+            fill="#ffffff" stroke="#1f2638" stroke-width="1.5"
+            stroke-linejoin="round"/>
+      <line x1="60" y1="28" x2="60" y2="72"
+            stroke="#1f2638" stroke-width="1.8"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-left">
+    <span><span class="ticker-dot"></span>Open now · 8–16</span>
+    <span>Folly Bridge</span>
+  </div>
+  <div class="ticker-right">Est. 2021 · Oxford</div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="pb-logo">
+    <span class="pb-mark">
+      <svg><use href="#paperboat-mark"/></svg>
+    </span>
+    <span class="pb-wordmark">
+      The Paper Boat
+      <small>Café</small>
+    </span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#visit">Visit</a></li>
+    <li><a href="#story">Story</a></li>
+    <li><a href="#journal">Journal</a></li>
+  </ul>
+  <a href="#" class="nav-cta">Book a table →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-mark">
+    <svg><use href="#paperboat-mark"/></svg>
+  </div>
+
+  <div class="hero-inner">
+    <div class="hero-eyebrow">
+      <span>Vol. 01 · A café on a bridge</span>
+    </div>
+
+    <div class="hero-layout">
+      <div>
+        <h1 class="hero-title">
+          <em>A café,</em><br>
+          on the Thames.
+        </h1>
+        <p class="hero-sub">Oysters, espressos, flat whites, plum cake. Friends passing. The river going by.</p>
+      </div>
+
+      <div class="hero-right">
+        <div class="hero-chip">
+          <b>Today</b><span>Plum & olive oil cake</span>
+        </div>
+        <div class="hero-chip">
+          <b>Now pouring</b><span>Square Mile espresso</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INFO STRIP -->
+<section class="info-strip">
+  <div class="info-cell">
+    <span class="info-num">01</span>
+    <div class="info-label">Hours</div>
+    <div class="info-value">Eight 'til four, <em>Tue–Sun</em></div>
+  </div>
+  <div class="info-cell">
+    <span class="info-num">02</span>
+    <div class="info-label">Address</div>
+    <div class="info-value">Old Toll House, <em>Folly Bridge</em></div>
+  </div>
+  <div class="info-cell">
+    <span class="info-num">03</span>
+    <div class="info-label">House rules</div>
+    <div class="info-value">No laptops, <em>garden seats outside</em></div>
+  </div>
+</section>
+
+<!-- THAMES SCENE -->
+<section class="thames-block">
+  <div class="section-eyebrow">The view, roughly</div>
+  <div class="thames-scene">
+    <svg viewBox="0 0 900 180" xmlns="http://www.w3.org/2000/svg" fill="none"
+         stroke="#1f2638" stroke-linecap="round" stroke-linejoin="round">
+
+      <line x1="0" y1="95" x2="900" y2="95" stroke-width="1" opacity="0.3"/>
+
+      <path d="M 300 95 Q 450 45 600 95" stroke-width="1.5" opacity="0.7"/>
+      <line x1="270" y1="95" x2="630" y2="95" stroke-width="1.5" opacity="0.7"/>
+
+      <path d="M 40 120 Q 120 117 200 120 T 340 120" stroke-width="1" opacity="0.45"/>
+      <path d="M 560 120 Q 640 117 720 120 T 860 120" stroke-width="1" opacity="0.45"/>
+      <path d="M 20 142 Q 150 139 280 142 T 530 142 T 770 142 T 880 142" stroke-width="1" opacity="0.32"/>
+      <path d="M 50 162 Q 200 159 350 162 T 630 162 T 850 162" stroke-width="1" opacity="0.22"/>
+
+      <g transform="translate(430 108)" stroke="#426A8C">
+        <path d="M 0 0 L 40 0 L 34 11 L 6 11 Z" stroke-width="1.6"/>
+        <line x1="20" y1="0" x2="20" y2="-14" stroke-width="1.6"/>
+        <path d="M 0 0 L 20 -14 L 20 0 Z" stroke-width="1.6"/>
+        <path d="M 40 0 L 20 -14 L 20 0 Z" stroke-width="1.6"/>
+      </g>
+    </svg>
+  </div>
+  <p class="thames-caption">
+    Right on <em>Folly Bridge</em>, where the Thames bends south.
+  </p>
+</section>
+
+<!-- MENU -->
+<section class="menu-block" id="menu">
+  <div class="menu-head">
+    <div class="menu-head-left">
+      <span class="menu-head-eyebrow">Today · From the kitchen</span>
+      <h2>A <em>short</em> list,<br>changed daily.</h2>
+    </div>
+    <div class="menu-date">Tuesday · 14 April</div>
+  </div>
+  <ul class="menu-list">
+    <li class="menu-item">
+      <span class="menu-num">01</span>
+      <div class="menu-item-body">
+        <div class="menu-item-title">Plum & olive oil cake</div>
+        <div class="menu-item-desc">Dense, barely sweet, a little flaky salt on top. Goes well with an espresso.</div>
+      </div>
+      <div class="menu-item-price">£4.50</div>
+    </li>
+    <li class="menu-item">
+      <span class="menu-num">02</span>
+      <div class="menu-item-body">
+        <div class="menu-item-title">Almond croissant</div>
+        <div class="menu-item-desc">Baked by Patron in Jericho. Warmed slowly so the centre stays soft.</div>
+      </div>
+      <div class="menu-item-price">£3.80</div>
+    </li>
+    <li class="menu-item">
+      <span class="menu-num">03</span>
+      <div class="menu-item-body">
+        <div class="menu-item-title">Pastel de nata</div>
+        <div class="menu-item-desc">Blistered on top, custard soft underneath. A small tray comes out each morning.</div>
+      </div>
+      <div class="menu-item-price">£2.80</div>
+    </li>
+    <li class="menu-item">
+      <span class="menu-num">04</span>
+      <div class="menu-item-body">
+        <div class="menu-item-title">Flat white</div>
+        <div class="menu-item-desc">Square Mile espresso, whole milk as standard. Oat, almond, soy — no extra.</div>
+      </div>
+      <div class="menu-item-price">£3.60</div>
+    </li>
+    <li class="menu-item">
+      <span class="menu-num">05</span>
+      <div class="menu-item-body">
+        <div class="menu-item-title">Toastie · cheese & tomato</div>
+        <div class="menu-item-desc">Sourdough from Hamblin. Aged cheddar, vine tomato, cracked black pepper.</div>
+      </div>
+      <div class="menu-item-price">£7.50</div>
+    </li>
+  </ul>
+</section>
+
+<!-- VISIT -->
+<section id="visit" class="visit-wrap">
+  <div class="visit-left">
+    <div class="visit-eyebrow">Find us</div>
+    <h2>The <em>Old Toll House</em>,<br>on the Oxford side.</h2>
+    <p>Walk down St Aldate's from Carfax for about eight minutes, past Christ Church. You'll see the bridge — and us underneath it. The small stone building on the Oxford side of Folly Bridge.</p>
+    <p>Outside tables fill first on sunny days. We don't take bookings under six, but walk-ins usually find a seat within a few minutes.</p>
+  </div>
+  <div class="visit-right">
+    <div class="visit-eyebrow">This week</div>
+    <h3>Hours &<br>holidays</h3>
+    <table class="hours-table">
+      <tr class="closed-row"><td>Mon</td><td>Closed</td></tr>
+      <tr class="today-row"><td>Tue</td><td>8 – 16 · Open now</td></tr>
+      <tr><td>Wed</td><td>8 – 16</td></tr>
+      <tr><td>Thu</td><td>8 – 16</td></tr>
+      <tr><td>Fri</td><td>8 – 16</td></tr>
+      <tr><td>Sat</td><td>8.30 – 17</td></tr>
+      <tr><td>Sun</td><td>8.30 – 17</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="pb-logo">
+        <span class="pb-mark">
+          <svg><use href="#paperboat-mark"/></svg>
+        </span>
+        <span class="pb-wordmark">
+          The Paper Boat
+          <small>Café</small>
+        </span>
+      </div>
+      <p>A small café on a small bridge. Six days a week, until the cakes are gone.</p>
+    </div>
+    <div>
+      <h4>Visit</h4>
+      <a href="#">Old Toll House</a>
+      <a href="#">Folly Bridge</a>
+      <a href="#">Oxford OX1 4LB</a>
+    </div>
+    <div>
+      <h4>More</h4>
+      <a href="#">Private hire</a>
+      <a href="#">Gift cards</a>
+      <a href="#">Journal</a>
+    </div>
+    <div>
+      <h4>Follow</h4>
+      <a href="#">Instagram</a>
+      <a href="#">Newsletter</a>
+    </div>
+  </div>
+  <div class="footer-base">
+    <span>© The Paper Boat Café 2026</span>
+    <span>Sample design · not affiliated</span>
+  </div>
+</footer>
+
+</body>
+</html>
